@@ -16,7 +16,8 @@ body{background:radial-gradient(120% 90% at 50% 0%,#0b3b33 0%,#062B26 55%,#04201
 h1{font-size:34px;margin:18px 0 6px;color:#E8D9A8;letter-spacing:.5px}
 .sub{font-size:15px;line-height:1.8;color:#B9D3CA;margin:0 0 26px}
 .btn{display:block;width:100%;padding:17px;border-radius:16px;background:linear-gradient(135deg,#E8D9A8,#D9C489);color:#062B26;font-size:19px;font-weight:800;text-decoration:none;box-shadow:0 10px 26px rgba(232,217,168,.22)}
-.meta{margin-top:14px;font-size:13.5px;color:#8FB3A8;min-height:20px}
+.meta{margin-top:14px;font-size:14px;color:#8FB3A8;min-height:18px;font-weight:700}
+.meta2{margin-top:3px;font-size:13px;color:#7FA79C;min-height:16px}
 .note{margin-top:26px;font-size:13px;line-height:1.9;color:#7FA79C}
 .sadaqa{margin-top:22px;font-size:13.5px;color:#E8D9A8;opacity:.85}
 .steps{margin:22px 0 0;padding:14px 16px;border:1px solid rgba(232,217,168,.18);border-radius:14px;font-size:13px;line-height:2;color:#A9C6BC;text-align:right}
@@ -29,24 +30,32 @@ h1{font-size:34px;margin:18px 0 6px;color:#E8D9A8;letter-spacing:.5px}
   <h1>سَكِينَة</h1>
   <p class="sub">مصحف كامل، أذكار، أحاديث، ومواقيت الصلاة — كلها تعمل بدون إنترنت.</p>
   <a class="btn" id="dl" href="https://github.com/Elknas010/Sakina/releases/latest/download/Sakina.apk">تحميل التطبيق</a>
-  <div class="meta" id="meta">بجيب آخر إصدار...</div>
+  <div class="meta" id="verline">بجيب آخر إصدار...</div>
+  <div class="meta2" id="sizeline"></div>
   <div class="steps">
     <b>لو التحميل مفتحش:</b> من الإعدادات فعّل "تثبيت التطبيقات من مصادر غير معروفة" لمرة واحدة، وبعدين افتح الملف وثبّته.
   </div>
-  <div class="note">الملف بيتنزّل من جيت هوب مباشرة، وكل نسخة جديدة بتنزل بنفس اللينك.</div>
   <div class="sadaqa">🤍 صدقة جارية على روح جملات عبد الموجود</div>
 </div>
 <script>
 (function(){
-  var meta=document.getElementById('meta');
+  var btn=document.getElementById('dl');
+  var MAIN='Sakina.apk';
   fetch('https://api.github.com/repos/Elknas010/Sakina/releases/latest',{cache:'no-store'})
     .then(function(r){return r.json()})
     .then(function(d){
-      var a=(d.assets||[])[0];
+      var as=d.assets||[], page=null, main=null;
+      for(var i=0;i<as.length;i++){
+        if(/-page\.apk$/i.test(as[i].name)) page=as[i];
+        if(as[i].name===MAIN) main=as[i];
+      }
+      if(page&&page.browser_download_url) btn.href=page.browser_download_url;
+      var a=page||main||as[0];
       var size=a?(a.size/1048576).toFixed(2)+' ميجا':'';
-      meta.textContent='آخر إصدار '+(d.tag_name||'')+(size?' · '+size:'');
+      document.getElementById('verline').textContent='آخر إصدار: '+(d.tag_name||'');
+      document.getElementById('sizeline').textContent=size?'الحجم: '+size:'';
     })
-    .catch(function(){ meta.textContent='اضغط تحميل عشان تجيب آخر إصدار'; });
+    .catch(function(){ document.getElementById('verline').textContent='اضغط تحميل عشان تجيب آخر إصدار'; });
 })();
 </script>
 </body>
